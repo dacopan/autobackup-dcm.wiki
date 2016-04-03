@@ -20,57 +20,57 @@ example: `mysql_config.json`
    > Remember that this configuration file is an array of JSON Objects `apps` to backup.
    
    > All applications defined in this array must have the same structure
-   
-```json
-[
-  {
-    "cfg": {
-    "local_backup_dir": "../backup_test_files/jom_backups/",
-    "remote_backup_dir": "google_folder_id",
-    "google_credentials_name": "jom_google_credentials.json",
-    "app_name": "jom",
-    "google_authorized": false
-    },
-    "bk": {
-        "last_week": 0,
-        "last_year": 0,
-        "last_day": 0,
-        "last_month": 0
-    },
-    "rotate": {
-        "local": {
-        "monthly": 12,
-        "yearly": 2,
-        "weekly": 4,
-        "daily": 7
+    
+    ```json
+    [
+    {
+        "cfg": {
+        "local_backup_dir": "../backup_test_files/jom_backups/",
+        "remote_backup_dir": "google_folder_id",
+        "google_credentials_name": "jom_google_credentials.json",
+        "app_name": "jom",
+        "google_authorized": false
         },
-        "remote": {
-        "monthly": 12,
-        "yearly": 3,
-        "weekly": 4,
-        "daily": 7
+        "bk": {
+            "last_week": 0,
+            "last_year": 0,
+            "last_day": 0,
+            "last_month": 0
         },
-        "include_list": [],
-        "exclude_list": [],
-        "dry_run": false,
-        "ionice": "idle",      
-    },    
-    "custom": {
-        "custom_filed1":"custom_value1",
-        "custom_filed2":"custom_value3",
-    }
-  }    
-]
-```
+        "rotate": {
+            "local": {
+            "monthly": 12,
+            "yearly": 2,
+            "weekly": 4,
+            "daily": 7
+            },
+            "remote": {
+            "monthly": 12,
+            "yearly": 3,
+            "weekly": 4,
+            "daily": 7
+            },
+            "include_list": [],
+            "exclude_list": [],
+            "dry_run": false,
+            "ionice": "idle",      
+        },    
+        "custom": {
+            "custom_filed1":"custom_value1",
+            "custom_filed2":"custom_value3",
+        }
+    }    
+    ]
+    ```
 
 3. ### Develop Script
-   - First, import libraries required to code your script, then import `GenericBackupCM`
+  - First, import libraries required to code your script, then import `GenericBackupCM`
     ```python
             # Modules included in our package.
             from core.generic_backup import GenericBackupCM
     ```
    
-   - Now define things required as logging and path to config file (created in 2.):
+  - Now define things required as logging and path to config file (created in 2.):
     ```python
             #logging
             log = logging.getLogger('dacopancm.YourScriptName')
@@ -81,22 +81,20 @@ example: `mysql_config.json`
             # replace YourScriptName to your script name for example (mysql_config.json)
     ```
    
-   - Create a `class` that extends from `GenericBackupCM`                    
+  - Create a `class` that extends from `GenericBackupCM`                    
     ```python
             class MysqlBackupCM(GenericBackupCM):
                 def __init__(self):
                     super().__init__(log, CONFIG_FILE)
     ```
             
-    The `GenericBackupCM` read and parse config file, iterate over array of apps to backup defined in config file and call to function `do_backup`
-    that must be implemented in your script. This function receive 2 parameters: `app` that contains all configuration defined in JSON object
-    and the parameter `backup_type` if it is `DAILY, WEEKLY, MONTHLY or YEARLY`.
-    
-   
-   - Define function `do_backup` in your script
-   
-    In `do_backup` function you should insert your logic to create backup file and then call `upload_backup` function defined in parent 
-    class, and then return `True` or `False`
+     The `GenericBackupCM` read and parse config file, iterate over array of apps to backup defined in config file and call to function `do_backup`
+     that must be implemented in your script. This function receive 2 parameters: `app` that contains all configuration defined in JSON object
+     and the parameter `backup_type` if it is `DAILY, WEEKLY, MONTHLY or YEARLY`.
+     
+  - Define function `do_backup` in your script   
+     In `do_backup` function you should insert your logic to create backup file and then call `upload_backup` function defined in parent 
+     class, and then return `True` or `False`
    
    ```python
         def do_backup(self, app, backup_type):
@@ -110,4 +108,4 @@ example: `mysql_config.json`
                 return self.upload_backup(app, backup_file)
    ```
    
-   - That's all folks! :alien:
+4. That's all folks! :alien:
